@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huffman Coding Visualizer & Analyzer | DAA Capstone</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="badge">DAA Capstone Project 3</div>
+      <h1>File Compression Using Huffman Coding</h1>
+      <p class="subtitle">Interactive Visualizer • Min-Heap Construction • Shannon Entropy • Bitstream Encoding</p>
+    </header>
+
+    <!-- Controls & Presets -->
+    <section class="card input-section">
+      <div class="section-header">
+        <h2>1. Input Text & Presets</h2>
+        <div class="preset-buttons">
+          <button class="btn btn-outline" onclick="loadPreset('ABRACADABRA')">ABRACADABRA</button>
+          <button class="btn btn-outline" onclick="loadPreset('PANGRAM')">Pangram</button>
+          <button class="btn btn-outline" onclick="loadPreset('DNA')">DNA Sequence</button>
+          <button class="btn btn-outline" onclick="loadPreset('REPETITIVE')">High Redundancy</button>
+        </div>
+      </div>
+      <textarea id="inputText" rows="3" placeholder="Type or paste any text here to compress in real-time...">ABRACADABRA</textarea>
+    </section>
+
+    <!-- Metrics Row -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Original Size</span>
+        <span class="metric-val" id="metricOrigSize">11 B</span>
+        <span class="metric-sub" id="metricOrigBits">88 bits</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Compressed Size</span>
+        <span class="metric-val highlight" id="metricCompSize">23 bits</span>
+        <span class="metric-sub" id="metricCompBytes">~3 Bytes (payload)</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Space Savings</span>
+        <span class="metric-val success" id="metricSavings">73.9%</span>
+        <span class="metric-sub" id="metricRatio">Ratio: 26.1%</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Shannon Entropy H(X)</span>
+        <span class="metric-val" id="metricEntropy">2.040</span>
+        <span class="metric-sub">bits / symbol</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Avg Code Length L<sub>avg</sub></span>
+        <span class="metric-val" id="metricAvgLen">2.091</span>
+        <span class="metric-sub">bits / symbol</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Coding Efficiency &eta;</span>
+        <span class="metric-val success" id="metricEfficiency">97.6%</span>
+        <span class="metric-sub" id="metricRedundancy">Redundancy: 0.051</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace Split -->
+    <div class="workspace-grid">
+      <!-- Left: Frequency & Codes Table -->
+      <section class="card table-card">
+        <h2>2. Symbol Frequencies & Prefix Codes</h2>
+        <div class="table-container">
+          <table id="codeTable">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Count</th>
+                <th>Freq (p<sub>i</sub>)</th>
+                <th>Huffman Code</th>
+                <th>Bits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right: Interactive Huffman Tree Visualizer -->
+      <section class="card tree-card">
+        <div class="section-header">
+          <h2>3. Huffman Binary Tree</h2>
+          <span class="hint">Click any leaf to highlight its root-to-leaf path</span>
+        </div>
+        <div class="tree-canvas-wrapper" id="treeContainer">
+          <svg id="treeSvg"></svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bitstream Comparison Section -->
+    <section class="card bitstream-card">
+      <h2>4. Bitstream Representation Comparison</h2>
+      <div class="bitstream-block">
+        <div class="bitstream-header">
+          <strong>Original Standard ASCII (8 bits per character):</strong>
+          <span id="asciiBitCounter">88 bits</span>
+        </div>
+        <div class="bitstream-box mono" id="asciiBitstream"></div>
+      </div>
+      <div class="bitstream-block">
+        <div class="bitstream-header">
+          <strong>Huffman Encoded Bitstream (Variable-Length Prefix-Free):</strong>
+          <span id="huffmanBitCounter" class="highlight">23 bits</span>
+        </div>
+        <div class="bitstream-box mono highlight-box" id="huffmanBitstream"></div>
+      </div>
+    </section>
+
+    <!-- Step by Step Decoder -->
+    <section class="card decoder-card">
+      <div class="section-header">
+        <h2>5. Interactive Step-by-Step Decoder Simulation</h2>
+        <button class="btn btn-primary" onclick="simulateDecode()">▶ Run Decoder Simulation</button>
+      </div>
+      <div id="decoderLog" class="decoder-log mono">Click "Run Decoder Simulation" to trace decoding bit-by-bit through the Huffman tree.</div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Design and Analysis of Algorithms (DAA) Capstone Project • Implemented with Python 3, CLI, GUI & Interactive Web Suite</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

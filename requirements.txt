@@ -1,0 +1,5 @@
+# Standard library only! Zero external pip dependencies required.
+# Runs out-of-the-box on Python 3.8+ (Linux, macOS, Windows).
+
+# Optional test runner (standard unittest is already included in Python):
+# pytest>=7.0.0
